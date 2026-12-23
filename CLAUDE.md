@@ -42,7 +42,7 @@ BACKLOG.md            planned work, the source of truth; ROADMAP.md is generated
 scripts/build.sh      concatenates css/ and js/ into dist/, then minifies them with esbuild
                       (*.min.css, *.min.js; the one build dependency, pinned exact)
 scripts/contrast.mjs  contrast of every pair, both themes
-scripts/site-drift.mjs  compares tokens with the site's
+scripts/site-drift.mjs  compares tokens with the site's; site-drift.yml runs it every Monday
 tests/                Playwright: screenshots, accessibility, theme toggle
 tests/__screenshots__/  baselines, generated on the CI runner
 ```
@@ -124,6 +124,9 @@ the `dist/` files attached. Run it by hand with a `tag` input to create or refre
 of an existing tag. Its npm job then publishes `@allan_nava/nava-ui` and `@allan_nava/nava-ui-react` (NV-23) through
 **npm trusted publishing**: OIDC, with provenance, no token in the repository. It skips a
 version already on npm.
+
+Both packages are on npm and the setup below is done: the `NPM_TOKEN` secret is gone and a tag is
+enough. It is kept for the next new package.
 
 One-time setup, by the owner, because npm cannot trust a publisher for a package that does
 not exist yet. The packages are `@allan_nava/nava-ui` and `@allan_nava/nava-ui-react`, in the owner's own npm
