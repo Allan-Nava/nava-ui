@@ -216,7 +216,7 @@ places where the kit's own markup, used as documented, broke on a real page.
   `overflow-wrap: anywhere` on inline code in prose (paragraphs, lists, definitions, quotes),
   not in tables. <!-- nv: prio=med size=S labels=components ver=main -->
 
-## v0.12.0 — Every browser, and menus <!-- ms: phase=next -->
+## v0.12.0 — Every browser, and menus <!-- ms: phase=shipped -->
 
 The browser tests run in Chromium only, while the kit relies on recent CSS (`:has()`, `subgrid`,
 scroll-driven animation). First the other two engines, then the two components an application
@@ -242,9 +242,10 @@ misses most.
   script by hand. A typed way to show one from a component, with the kit's markup and
   `role="status"` region, a render test and a browser test. Done as `ToastProvider` and
   `useToast()`, without a dependency on react-dom. <!-- nv: prio=med size=M labels=components,dist ver=main -->
-- [ ] **NV-47 — File sizes from the build**: the README's size table is still the one of v0.8.0
+- [x] **NV-47 — File sizes from the build**: the README's size table is still the one of v0.8.0
   (`nava-ui.css` at 73.5 KB, now about 85 KB). The build writes the table, CI fails when it is out
-  of date, and the "about 6 KB" of the script says which file it measures. <!-- nv: prio=low size=S labels=docs,dist,ci -->
+  of date, and the "about 6 KB" of the script says which file it measures. Done as `scripts/sizes.mjs`,
+  run by `build.sh`. <!-- nv: prio=low size=S labels=docs,dist,ci ver=main -->
 
 ## v0.7.0 — Documentation and examples <!-- ms: phase=shipped -->
 

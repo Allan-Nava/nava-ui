@@ -41,6 +41,7 @@ assets/               logo.svg (the mark), social-preview.html and the .png rend
 BACKLOG.md            planned work, the source of truth; ROADMAP.md is generated from it
 scripts/build.sh      concatenates css/ and js/ into dist/, then minifies them with esbuild
                       (*.min.css, *.min.js; the one build dependency, pinned exact)
+scripts/sizes.mjs     writes the file sizes in the README; run by build.sh
 scripts/contrast.mjs  contrast of every pair, both themes
 scripts/site-drift.mjs  compares tokens with the site's; site-drift.yml runs it every Monday
 tests/                Playwright: screenshots (Chromium only), accessibility, behaviour and layout

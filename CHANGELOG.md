@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- README: the file sizes are written by the build (`scripts/sizes.mjs`) and checked by CI; they were
+  still those of v0.8.0 (NV-47).
 - React: `ToastProvider` and `useToast()`, toasts from any component without nava-ui.js: tones,
   title, timeout, dismissed by hand or from code (NV-46).
 - `nv-accordion`: the native `<details>` and `<summary>`, alone or in a group with one open at a

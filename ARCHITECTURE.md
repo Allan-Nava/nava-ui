@@ -19,7 +19,7 @@ workspace: TypeScript sources compiled by `tsc`, with no CSS of its own. Each co
 the kit's markup and nothing more, so the CSS stays the one place the look is decided.
 `Tabs`, `Dialog` and `ToastProvider` reimplement in React what `js/nava-ui.js` does for plain HTML. Its render
 tests (`node --test`, React's server renderer) check the classes and ARIA; a Playwright test
-bundles a fixture with esbuild and drives the Tabs keys and the Dialog in a browser.
+bundles a fixture with esbuild and drives the Tabs keys, the Dialog and the toasts in a browser.
 
 ## Layers
 
@@ -136,7 +136,7 @@ itself. Two things make it more than a manual:
 | Check | Where | What it protects |
 |---|---|---|
 | Contrast | `scripts/contrast.mjs` | every text and background pair is 6:1 or better in both themes, and every control edge or mark 3:1 or better; the two light palettes are identical |
-| Build in sync | `checks.yml`, `git diff dist/` | `dist/` matches `css/` and `js/` |
+| Build in sync | `checks.yml`, `git status` after a build | `dist/` matches `css/` and `js/`, and the sizes in the README match `dist/` (`scripts/sizes.mjs`) |
 | Screenshots | `tests/visual.spec.mjs` | each example, in 2 themes × 2 widths, matches its baseline |
 | Layout in every engine | `tests/layout.spec.mjs` | no page scrolls horizontally; the bars of a bar list start on one line; the banner's ridges rest in place; a menu in a corner opens inside the screen |
 | Accessibility | `tests/a11y.spec.mjs` | axe rules on the whole page; the toggle switches and remembers; dialog, tabs, toasts, table and copy button behave |

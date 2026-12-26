@@ -33,11 +33,11 @@ jobs:
           command: check
       # Before the build: it minifies with esbuild, a dev dependency.
       - run: npm ci
-      - name: css/tokens.css and dist/ are in sync with their sources
+      - name: css/tokens.css, dist/ and the sizes in the README are in sync with their sources
         run: |
           ./scripts/build.sh
           # status, not diff: a new generated file is untracked, and diff would not see it
-          test -z "$(git status --porcelain -- dist/ css/tokens.css)" || { git status --short -- dist/ css/tokens.css; exit 1; }
+          test -z "$(git status --porcelain -- dist/ css/tokens.css README.md)" || { git status --short -- dist/ css/tokens.css README.md; git diff -- README.md; exit 1; }
       - name: "@allan_nava/nava-ui-react builds with tsc and renders the kit's markup"
         run: npm test -w packages/react
       - name: The site's token file compiles with Sass

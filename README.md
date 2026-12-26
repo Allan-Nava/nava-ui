@@ -6,7 +6,7 @@ A small, dark-first UI kit in plain CSS: the design tokens and components of
 [allan-nava.github.io](https://allan-nava.github.io), extracted so that other projects can share
 the same look.
 
-- **No build step, no framework.** One stylesheet, one optional script of about 6 KB.
+- **No build step, no framework.** One stylesheet, one optional script of 6.6 KB minified.
 - **Two themes.** Dark by default, light when the system asks for it, and an explicit choice that
   wins over both.
 - **Token-driven.** Components read CSS custom properties and nothing else: to re-theme, override
@@ -49,7 +49,7 @@ npm install @allan_nava/nava-ui-react   # optional, React 18 or later
 ```js
 import '@allan_nava/nava-ui';             // dist/nava-ui.css: tokens, base, components
 import '@allan_nava/nava-ui/components.css'; // or: tokens and components only
-import '@allan_nava/nava-ui/js';          // optional: theme toggle, dismiss, toasts, dialogs, tabs
+import '@allan_nava/nava-ui/js';          // optional: theme toggle, dismiss, toasts, dialogs, tabs, menus
 ```
 
 The package carries `dist/`, the sources in `css/` and `src/`, and the font in `fonts/`, which
@@ -65,17 +65,22 @@ owner's npm scope: npm refuses the bare name `nava-ui` as too close to `naive-ui
 <script defer src="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.1/dist/nava-ui.js"></script>
 ```
 
-Each file also comes minified, same content: `nava-ui.min.css`, `nava-ui.components.min.css`
-and `nava-ui.min.js`, next to the readable ones. Sizes at v0.8.0:
+Each file also comes minified, same content: `nava-ui.min.css`, `nava-ui.components.min.css`,
+`nava-ui.motion.min.css` and `nava-ui.min.js`, next to the readable ones. The sizes, written by the
+build (1 KB is 1000 bytes):
 
+<!-- sizes:start -->
 | File | Size | Gzipped |
 |---|---|---|
-| `dist/nava-ui.css` | 73.5 KB | 16.5 KB |
-| `dist/nava-ui.min.css` | 45.4 KB | 8.7 KB |
-| `dist/nava-ui.components.css` | 68.9 KB | 15.4 KB |
-| `dist/nava-ui.components.min.css` | 42.1 KB | 8.0 KB |
-| `dist/nava-ui.js` | 8.3 KB | 2.9 KB |
-| `dist/nava-ui.min.js` | 4.3 KB | 1.7 KB |
+| `dist/nava-ui.css` | 92.0 KB | 20.4 KB |
+| `dist/nava-ui.min.css` | 55.3 KB | 10.3 KB |
+| `dist/nava-ui.components.css` | 87.0 KB | 19.1 KB |
+| `dist/nava-ui.components.min.css` | 51.8 KB | 9.5 KB |
+| `dist/nava-ui.motion.css` | 3.3 KB | 1.3 KB |
+| `dist/nava-ui.motion.min.css` | 1.1 KB | 0.5 KB |
+| `dist/nava-ui.js` | 13.0 KB | 4.2 KB |
+| `dist/nava-ui.min.js` | 6.6 KB | 2.4 KB |
+<!-- sizes:end -->
 
 **As files in your project.** Copy `dist/` and `fonts/` side by side: the stylesheet loads the font
 from `../fonts/`.

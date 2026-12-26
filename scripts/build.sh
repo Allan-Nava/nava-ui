@@ -64,6 +64,9 @@ node scripts/export-tokens.mjs
 # The tokens in the dialect of allan-nava.github.io (Sass mixins, 10 px rem).
 node scripts/export-site.mjs
 
+# The sizes in the README, from the files just written.
+node scripts/sizes.mjs
+
 echo "dist/ built for v${version}"
 wc -c dist/*.css dist/*.js dist/*.scss
 echo "gzip:"; for f in dist/*.min.css dist/*.min.js; do printf "%8d %s\n" "$(gzip -9c "$f" | wc -c)" "$f"; done
