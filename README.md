@@ -30,6 +30,7 @@ the same look.
 - [JavaScript](#javascript)
 - [Motion](#motion)
 - [Accessibility](#accessibility)
+- [Browser support](#browser-support)
 - [Differences from the site](#differences-from-the-site)
 - [Development](#development)
 - [License and credits](#license-and-credits)
@@ -486,6 +487,24 @@ templates in `examples/` load it.
 - What the kit cannot do for you: mark the current page (`aria-current="page"`), give filter chips
   `aria-pressed`, give icon-only buttons a label, and write `alt` text.
 
+## Browser support
+
+Current Chrome, Edge, Firefox and Safari. Every push runs the accessibility and behaviour tests in
+Chromium, Firefox and WebKit (Safari's engine), at the versions the pinned Playwright brings;
+the screenshots are compared in Chromium only. Older versions are not tested.
+
+The kit relies on cascade layers, `:has()`, `subgrid` and `color-mix()`, with no fallback. These,
+instead, are extras, and without them the page still works:
+
+| Missing | What happens |
+|---|---|
+| `animation-timeline: view()` | no scroll reveal, and the banner's ridges stay still; nothing is hidden |
+| `@starting-style` | dialogs appear without their entrance |
+| cross-document view transitions | links navigate as usual |
+| `closedby` on `<dialog>` | nava-ui.js closes the dialog on a click outside |
+| `text-wrap: balance` and `pretty` | lines break as usual, with a short last line now and then (`pretty` is not in Firefox yet) |
+| `backdrop-filter` | the nav and the dialog's backdrop are translucent without the blur |
+
 ## Differences from the site
 
 The kit is an extraction, with three deliberate changes:
@@ -529,8 +548,8 @@ Checks, the same ones CI runs on every push and pull request:
 
 ```bash
 npm run contrast   # contrast of every text and background pair, both themes; no install needed
-npm ci && npx playwright install chromium
-npm test           # screenshots of every example (2 themes × 2 widths), accessibility, theme toggle
+npm ci && npx playwright install
+npm test           # screenshots (Chromium), accessibility and behaviour (Chromium, Firefox, WebKit)
 ```
 
 The screenshot baselines in `tests/__screenshots__/` are generated on the CI runner, so that

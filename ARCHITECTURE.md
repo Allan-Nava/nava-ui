@@ -134,11 +134,16 @@ itself. Two things make it more than a manual:
 | Contrast | `scripts/contrast.mjs` | every text and background pair is 6:1 or better in both themes, and every control edge or mark 3:1 or better; the two light palettes are identical |
 | Build in sync | `checks.yml`, `git diff dist/` | `dist/` matches `css/` and `js/` |
 | Screenshots | `tests/visual.spec.mjs` | each example, in 2 themes × 2 widths, matches its baseline |
-| No sideways overflow | `tests/visual.spec.mjs` | the page never scrolls horizontally |
-| Accessibility | `tests/a11y.spec.mjs` | axe rules on the whole page; the toggle switches and remembers |
+| Layout in every engine | `tests/layout.spec.mjs` | no page scrolls horizontally; the bars of a bar list start on one line; the banner's ridges rest in place |
+| Accessibility | `tests/a11y.spec.mjs` | axe rules on the whole page; the toggle switches and remembers; dialog, tabs, toasts, table and copy button behave |
 | Drift from the site | `scripts/site-drift.mjs`, weekly | tokens shared with allan-nava.github.io have the same values |
 | Release agrees with its tag | `scripts/release-check.mjs`, on every `v*` tag | `VERSION`, `package.json`, the CDN URLs and a non-empty changelog section all name the tag; `dist/` at the tag is what its sources build |
 | Version without a tag | `release-drift.yml`, on push and daily | a bumped `VERSION` gets its tag within two hours |
+
+The accessibility, behaviour and layout tests run in Chromium, Firefox and WebKit, one CI job per
+engine. The screenshots are Chromium's only: baselines per engine would triple the images to
+review and mostly record how each one draws text. A screenshot taken in Firefox with animations
+disabled also jumps to the end of the scroll-driven ones, so it does not show the page at rest.
 
 Baselines are generated on the CI runner (`workflow_dispatch` with "update snapshots"), then
 downloaded and committed. Rendering differs between machines, so baselines made locally would

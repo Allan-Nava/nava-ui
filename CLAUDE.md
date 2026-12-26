@@ -43,7 +43,8 @@ scripts/build.sh      concatenates css/ and js/ into dist/, then minifies them w
                       (*.min.css, *.min.js; the one build dependency, pinned exact)
 scripts/contrast.mjs  contrast of every pair, both themes
 scripts/site-drift.mjs  compares tokens with the site's; site-drift.yml runs it every Monday
-tests/                Playwright: screenshots, accessibility, theme toggle
+tests/                Playwright: screenshots (Chromium only), accessibility, behaviour and layout
+                      (Chromium, Firefox, WebKit)
 tests/__screenshots__/  baselines, generated on the CI runner
 ```
 
@@ -100,8 +101,8 @@ npm run contrast            # contrast check, no install needed
 npm run drift               # compare tokens with the live site
 npm run backlog             # validate BACKLOG.md and that ROADMAP.md is current
 npm run roadmap             # regenerate ROADMAP.md after editing the backlog
-npm ci && npx playwright install chromium
-npm test                    # screenshots, accessibility, theme toggle
+npm ci && npx playwright install
+npm test                    # every engine; one only: npx playwright test --project 'firefox-*'
 npm run serve               # look at index.html on http://127.0.0.1:8000/
 ```
 
@@ -113,7 +114,8 @@ say so and rely on CI.
 
 1. Move the "Unreleased" entries of `CHANGELOG.md` under a `## X.Y.Z — YYYY-MM-DD` heading.
 2. Update `VERSION`, the `version` in `package.json` and in `packages/react/package.json`, and
-   the version in the CDN URLs of `README.md` and `index.html`.
+   the version in the CDN URLs of `README.md` and `index.html`, where it is also printed at the
+   top of the page.
 3. `./scripts/build.sh`, then `node scripts/release-check.mjs vX.Y.Z`: it fails if any of the
    above disagrees with the tag.
 4. Commit, tag `vX.Y.Z`, push the commit and the tag.

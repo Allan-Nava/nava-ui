@@ -222,10 +222,12 @@ The browser tests run in Chromium only, while the kit relies on recent CSS (`:ha
 scroll-driven animation). First the other two engines, then the two components an application
 misses most.
 
-- [ ] **NV-43 — Safari and Firefox in the tests**: run the accessibility and behaviour tests in
+- [x] **NV-43 — Safari and Firefox in the tests**: run the accessibility and behaviour tests in
   Playwright's WebKit and Firefox too; the screenshot baselines stay in Chromium only. Fix what they
   find, and state the supported browsers in the README, with what degrades where a feature is
-  missing. <!-- nv: prio=high size=M labels=ci,a11y,docs -->
+  missing. Done: one CI job per engine, the layout checks moved to `tests/layout.spec.mjs`, every
+  example also compared by eye across the three. Found and fixed: the banner's ridges never drifted,
+  in any browser, because `overflow: hidden` made the banner the scroll container of `view()`. <!-- nv: prio=high size=M labels=ci,a11y,docs ver=main -->
 - [ ] **NV-44 — Menu**: a button that opens a short list of actions or links, on the native
   `popover` attribute, so the browser handles Escape, the click outside and the top layer. The
   keyboard behaviour and the ARIA pattern are decided first and covered by a browser test; it stays

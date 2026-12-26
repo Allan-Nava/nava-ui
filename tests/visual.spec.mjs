@@ -55,25 +55,14 @@ test('tokens: colour swatches', async ({ page }) => {
   await expect(page.locator('.doc-swatches')).toHaveScreenshot('swatches.png');
 });
 
-test('nothing overflows the viewport sideways', async ({ page }) => {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-});
-
-// The page templates (NV-30): each one whole, in both themes and both widths, and never
-// wider than the screen. They load the motion module (NV-33), so they are shot with reduced
-// motion: a scroll reveal would leave the cards below the fold half faded.
+// The page templates (NV-30): each one whole, in both themes and both widths. They load
+// the motion module (NV-33), so they are shot with reduced motion: a scroll reveal would leave
+// the cards below the fold half faded.
 for (const name of ['landing', 'listing', 'app']) {
   test(`example page: ${name}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/examples/${name}.html`);
     await page.evaluate(() => document.fonts.ready);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
     await expect(page).toHaveScreenshot(`example-${name}.png`, { fullPage: true });
   });
 }

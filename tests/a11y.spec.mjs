@@ -222,8 +222,11 @@ test('the motion module reveals cards and names the view transitions, and stays 
 
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/examples/landing.html');
-  expect(await style(tile, 'animationName')).toBe('nv-reveal');
-  expect(await pseudo(head, 'animationName')).toBe('nv-rule-draw');
+  // Without scroll-driven animation the module leaves the elements in place, never invisible.
+  const scrollDriven = await page.evaluate(() => CSS.supports('animation-timeline: view()'));
+  expect(await style(tile, 'animationName')).toBe(scrollDriven ? 'nv-reveal' : 'none');
+  if (scrollDriven) expect(await pseudo(head, 'animationName')).toBe('nv-rule-draw');
+  else expect(await style(tile, 'opacity')).toBe('1');
   expect(await style(nav, 'viewTransitionName')).toBe('nv-nav');
   expect(await style(current, 'viewTransitionName')).toBe('nv-nav-current');
   // Scrolled into view, the reveal ends with the card in place and opaque.

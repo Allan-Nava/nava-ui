@@ -73,6 +73,10 @@ for (const file of ['README.md', 'index.html']) {
   if (wrong.length) problems.push(`${file} pins ${wrong.join(', ')} in its CDN URLs instead of ${tag}`);
 }
 
+// The version printed at the top of the documentation page
+const printed = existsSync(join(dir, 'index.html')) && read('index.html').match(/nava-ui · (v[\w.-]+)/);
+if (printed && printed[1] !== tag) problems.push(`index.html prints ${printed[1]} at the top, the tag says ${tag}`);
+
 // CHANGELOG section: from "## X.Y.Z" to the next "## "
 const lines = read('CHANGELOG.md').split('\n');
 const start = lines.findIndex((line) => new RegExp(`^## \\[?${version.replace(/\./g, '\\.')}\\]?(\\s|$)`).test(line));

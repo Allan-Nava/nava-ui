@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- The accessibility, behaviour and layout tests run in Firefox and WebKit (Safari's engine) too,
+  one CI job per engine. New layout tests: the page templates never
+  scroll sideways, the bars of a bar list start on one line, the banner's ridges rest in place
+  (NV-43).
+- `nv-banner`: the ridges drift on scroll as documented. `overflow: hidden` made the banner a scroll
+  container, so the scroll-driven animation followed the banner instead of the page: in every
+  browser the ridges stood still, up to 85px out of place. Now the banner itself is the
+  timeline (`view-timeline: --nv-banner`) (NV-43).
+- README: a "Browser support" section, with what happens where a feature is missing (NV-43).
+- The documentation page printed v0.8.0 at the top; the release check now compares it with the tag.
+
 ## 0.11.0 — 2026-11-23
 
 Three fixes found by building a documentation site with the kit (streamprobe-operator).
