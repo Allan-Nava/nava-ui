@@ -1,8 +1,21 @@
-// A page for the browser test of @allan_nava/nava-ui-react's Tabs and Dialog (tests/react.spec.mjs),
+// A page for the browser test of @allan_nava/nava-ui-react's Tabs, Dialog and toasts (tests/react.spec.mjs),
 // bundled by esbuild from the package's sources when the test starts.
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Tabs, Dialog, Button } from '../../packages/react/src/index.ts';
+import { Tabs, Dialog, Button, ToastProvider, useToast } from '../../packages/react/src/index.ts';
+
+function Toasts() {
+  const { toast, dismiss } = useToast();
+  const [last, setLast] = useState(0);
+  return (
+    <p>
+      <Button onClick={() => setLast(toast('Saved.', { tone: 'success', title: 'Project', timeout: 0 }))}>Toast that stays</Button>
+      <Button onClick={() => toast('Gone soon.', { timeout: 400 })}>Toast that goes</Button>
+      <Button onClick={() => toast('It failed.', { tone: 'danger', timeout: 0 })}>Error toast</Button>
+      <Button onClick={() => dismiss(last)}>Dismiss from code</Button>
+    </p>
+  );
+}
 
 function App() {
   const [tab, setTab] = useState('one');
@@ -21,6 +34,7 @@ function App() {
         ]}
       />
       <Button onClick={() => setOpen(true)}>Open the React dialog</Button>
+      <Toasts />
       <p data-closed>{closed}</p>
       <Dialog
         open={open}
@@ -34,4 +48,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(<ToastProvider><App /></ToastProvider>);

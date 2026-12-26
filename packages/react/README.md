@@ -29,8 +29,26 @@ import { Button, Field, Input, Tabs, Dialog, DataTable, Badge } from '@allan_nav
 | `Choice`, `Fieldset` | `nv-choice` with `nv-checkbox`, `nv-radio` or `nv-switch`; `nv-fieldset` | a switch gets `role="switch"` |
 | `Tabs` | `nv-tabs__list`, `__tab`, `__panel` | controlled (`value`, `onChange`); arrows with wrap, Home, End, one tab in the tab order |
 | `Dialog` | the native `<dialog class="nv-dialog">` | `open` and `onClose`; `showModal()` gives focus, Escape and the inert page; `dismissible` closes on a click outside |
+| `ToastProvider`, `useToast` | `nv-toasts` with `nv-toast` | one provider around the app; the timer stops while the pointer or the focus is on a toast; `danger` is `role="alert"` |
 
-`Tabs` and `Dialog` do in React what `nava-ui.js` does for plain HTML, so a React app does not
+A toast from any component inside the provider:
+
+```tsx
+import { ToastProvider, useToast } from '@allan_nava/nava-ui-react';
+
+function SaveButton() {
+  const { toast, dismiss } = useToast();
+  return <Button onClick={() => toast('Saved.', { tone: 'success' })}>Save</Button>;
+}
+
+<ToastProvider><SaveButton /></ToastProvider>
+```
+
+`toast(message, { tone, title, timeout, dismissLabel })` returns the toast's id, for `dismiss(id)`;
+`timeout` is 5000 ms, and 0 keeps it until dismissed. Do not mix it with `navaUI.toast()` on the
+same page: each has its own region, in the same corner.
+
+`Tabs`, `Dialog` and the toasts do in React what `nava-ui.js` does for plain HTML, so a React app does not
 need the script for them. The Tabs root has no `nv-tabs` class, so the script, if loaded, leaves
 it alone.
 
@@ -43,5 +61,5 @@ npm install @allan_nava/nava-ui @allan_nava/nava-ui-react
 
 ```bash
 npm test -w packages/react      # tsc, then the render tests (node --test)
-npm test                        # includes tests/react.spec.mjs: Tabs and Dialog in a browser
+npm test                        # includes tests/react.spec.mjs: Tabs, Dialog and toasts in a browser
 ```

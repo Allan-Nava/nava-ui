@@ -6,7 +6,7 @@ import { createElement as h } from 'react';
 import { renderToStaticMarkup as html } from 'react-dom/server';
 import {
   Button, Badge, Pill, Alert, EmptyState, Skeleton, Bento, Tile, DataTable,
-  Field, Input, Select, Choice, Fieldset, Tabs, Dialog,
+  Field, Input, Select, Choice, Fieldset, Tabs, Dialog, ToastProvider, useToast,
 } from '../dist/index.js';
 
 test('Button: variant, busy, type, className merged', () => {
@@ -92,4 +92,10 @@ test('Dialog: a native dialog named by its title, with a close button', () => {
   assert.match(out, new RegExp(`<h2 class="nv-dialog__title" id="${id}">Delete\\?</h2>`));
   assert.match(out, /<button class="nv-dialog__close" type="button" aria-label="Close">/);
   assert.match(out, /<div class="nv-dialog__body">Body<\/div><div class="nv-dialog__actions"><button/);
+});
+
+test('ToastProvider: the live region is there, empty, before any toast; useToast needs it', () => {
+  assert.equal(html(h(ToastProvider, null, h('p', null, 'App'))), '<p>App</p><div class="nv-toasts" role="status" aria-live="polite"></div>');
+  const Lost = () => { useToast(); return null; };
+  assert.throws(() => html(h(Lost)), /ToastProvider/);
 });

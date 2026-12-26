@@ -73,7 +73,7 @@ export function Pill({ kind = 'plain', mark = 'ring', srText, className, childre
 
 // --- Alert ------------------------------------------------------------------------
 
-const MARKS = { info: 'i', success: '✓', warning: '!', danger: '×' } as const;
+export const MARKS = { info: 'i', success: '✓', warning: '!', danger: '×' } as const;
 
 export type AlertProps = Omit<ComponentPropsWithoutRef<'div'>, 'title'> & {
   tone?: keyof typeof MARKS;

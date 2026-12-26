@@ -238,9 +238,10 @@ misses most.
   where one is open at a time (the `name` attribute), with no script; the marker's motion stops
   under `prefers-reduced-motion`. Done as `nv-accordion`, with the chevron drawn by borders and a
   browser test of the keyboard and of the group in the three engines. <!-- nv: prio=med size=S labels=components,a11y ver=main -->
-- [ ] **NV-46 — Toast in React**: the React package has no toast, so an app has to call the kit's
+- [x] **NV-46 — Toast in React**: the React package has no toast, so an app has to call the kit's
   script by hand. A typed way to show one from a component, with the kit's markup and
-  `role="status"` region, a render test and a browser test. <!-- nv: prio=med size=M labels=components,dist -->
+  `role="status"` region, a render test and a browser test. Done as `ToastProvider` and
+  `useToast()`, without a dependency on react-dom. <!-- nv: prio=med size=M labels=components,dist ver=main -->
 - [ ] **NV-47 — File sizes from the build**: the README's size table is still the one of v0.8.0
   (`nava-ui.css` at 73.5 KB, now about 85 KB). The build writes the table, CI fails when it is out
   of date, and the "about 6 KB" of the script says which file it measures. <!-- nv: prio=low size=S labels=docs,dist,ci -->

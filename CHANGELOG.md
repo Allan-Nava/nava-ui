@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- React: `ToastProvider` and `useToast()`, toasts from any component without nava-ui.js: tones,
+  title, timeout, dismissed by hand or from code (NV-46).
 - `nv-accordion`: the native `<details>` and `<summary>`, alone or in a group with one open at a
   time (the `name` attribute), with no script (NV-45).
 - `nv-menu`: a button that opens a short list of actions or links, on the native `popover`, placed

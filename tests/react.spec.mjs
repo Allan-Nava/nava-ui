@@ -3,7 +3,7 @@ import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import { renameSync, writeFileSync } from 'node:fs';
 
-// @allan_nava/nava-ui-react's behaviour in a browser: the tab keys and the native dialog. The fixture is
+// @allan_nava/nava-ui-react's behaviour in a browser: the tab keys, the native dialog and the toasts. The fixture is
 // bundled from the package's TypeScript sources, so the test needs no build of the package.
 // Every worker builds it; each writes a file of its own and renames it into place, so a page
 // never loads a bundle another worker is halfway through writing.
@@ -65,4 +65,38 @@ test('React Dialog: opens as a modal, closes on Escape and outside, focus goes b
   await opener.click();
   await dialog.getByRole('button', { name: 'Done' }).click();
   await expect(dialog).toBeHidden();
+});
+
+test('React toasts: announced, dismissed by hand and from code, gone by themselves, held under the pointer', async ({ page }) => {
+  await page.goto('/tests/react/fixture.html');
+  const region = page.locator('.nv-toasts');
+  const toasts = region.locator('.nv-toast');
+  await expect(region).toHaveAttribute('role', 'status');
+  await expect(toasts).toHaveCount(0);
+
+  const stays = page.getByRole('button', { name: 'Toast that stays' });
+  await stays.click();
+  await expect(toasts).toHaveText(/Project\s*Saved\./);
+  await toasts.getByRole('button', { name: 'Dismiss' }).click();
+  await expect(toasts).toHaveCount(0);
+
+  await stays.click();
+  await expect(toasts).toHaveCount(1);
+  await page.getByRole('button', { name: 'Dismiss from code' }).click();
+  await expect(toasts).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Error toast' }).click();
+  await expect(region.getByRole('alert')).toHaveText(/It failed\./);
+  await region.getByRole('button', { name: 'Dismiss' }).click();
+  await expect(toasts).toHaveCount(0);
+
+  // The focus on its button holds a toast past its timeout; leaving starts the timer again.
+  const goes = page.getByRole('button', { name: 'Toast that goes' });
+  await page.mouse.move(0, 0);
+  await goes.press('Enter');
+  await toasts.getByRole('button', { name: 'Dismiss' }).focus();
+  await page.waitForTimeout(900);
+  await expect(toasts).toHaveCount(1);
+  await goes.focus();
+  await expect(toasts).toHaveCount(0);
 });
