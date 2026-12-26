@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.12.0 — 2026-12-26
+
+A menu, an accordion and toasts in React; everything tested in Chromium, Firefox and WebKit.
+
 - README: the file sizes are written by the build (`scripts/sizes.mjs`) and checked by CI; they were
   still those of v0.8.0 (NV-47).
 - React: `ToastProvider` and `useToast()`, toasts from any component without nava-ui.js: tones,
