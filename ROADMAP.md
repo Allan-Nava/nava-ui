@@ -4,7 +4,7 @@
 
 > This page is **generated** from [BACKLOG.md](BACKLOG.md), the single source of truth for planned work. Regenerate it with `npx backlogsync roadmap` after editing the backlog — CI fails when the two disagree.
 
-**42 items · 42 shipped · 0 open · 9 milestones.**
+**47 items · 42 shipped · 5 open · 10 milestones.**
 
 ## At a glance
 
@@ -18,6 +18,7 @@
 | **v0.6.0 — Tokens from one file** | shipped | `##########` 100% | 0 | 2 |
 | **v0.9.0 — A page about a person** | shipped | `##########` 100% | 0 | 1 |
 | **v0.11.0 — Lessons from a docs site** | shipped | `##########` 100% | 0 | 3 |
+| **v0.12.0 — Every browser, and menus** | next | `..........` 0% | 5 | 0 |
 | **v0.7.0 — Documentation and examples** | shipped | `##########` 100% | 0 | 6 |
 
 ## v0.1.0 — The site's look, extracted
@@ -79,6 +80,14 @@
 - [x] **NV-40** — One-line footer · high · S · components · `main`
 - [x] **NV-41** — Tables on a phone · med · S · components, a11y · `main`
 - [x] **NV-42** — Long inline code · med · S · components · `main`
+
+## v0.12.0 — Every browser, and menus
+
+- [ ] **NV-43** — Safari and Firefox in the tests · high · M · ci, a11y, docs
+- [ ] **NV-44** — Menu · high · M · components, a11y
+- [ ] **NV-45** — Accordion · med · S · components, a11y
+- [ ] **NV-46** — Toast in React · med · M · components, dist
+- [ ] **NV-47** — File sizes from the build · low · S · docs, dist, ci
 
 ## v0.7.0 — Documentation and examples
 

@@ -216,6 +216,30 @@ places where the kit's own markup, used as documented, broke on a real page.
   `overflow-wrap: anywhere` on inline code in prose (paragraphs, lists, definitions, quotes),
   not in tables. <!-- nv: prio=med size=S labels=components ver=main -->
 
+## v0.12.0 — Every browser, and menus <!-- ms: phase=next -->
+
+The browser tests run in Chromium only, while the kit relies on recent CSS (`:has()`, `subgrid`,
+scroll-driven animation). First the other two engines, then the two components an application
+misses most.
+
+- [ ] **NV-43 — Safari and Firefox in the tests**: run the accessibility and behaviour tests in
+  Playwright's WebKit and Firefox too; the screenshot baselines stay in Chromium only. Fix what they
+  find, and state the supported browsers in the README, with what degrades where a feature is
+  missing. <!-- nv: prio=high size=M labels=ci,a11y,docs -->
+- [ ] **NV-44 — Menu**: a button that opens a short list of actions or links, on the native
+  `popover` attribute, so the browser handles Escape, the click outside and the top layer. The
+  keyboard behaviour and the ARIA pattern are decided first and covered by a browser test; it stays
+  usable where CSS anchor positioning is missing. <!-- nv: prio=high size=M labels=components,a11y -->
+- [ ] **NV-45 — Accordion**: styles for the native `<details>` and `<summary>`, alone or in a group
+  where one is open at a time (the `name` attribute), with no script; the marker's motion stops
+  under `prefers-reduced-motion`. <!-- nv: prio=med size=S labels=components,a11y -->
+- [ ] **NV-46 — Toast in React**: the React package has no toast, so an app has to call the kit's
+  script by hand. A typed way to show one from a component, with the kit's markup and
+  `role="status"` region, a render test and a browser test. <!-- nv: prio=med size=M labels=components,dist -->
+- [ ] **NV-47 — File sizes from the build**: the README's size table is still the one of v0.8.0
+  (`nava-ui.css` at 73.5 KB, now about 85 KB). The build writes the table, CI fails when it is out
+  of date, and the "about 6 KB" of the script says which file it measures. <!-- nv: prio=low size=S labels=docs,dist,ci -->
+
 ## v0.7.0 — Documentation and examples <!-- ms: phase=shipped -->
 
 - [x] **NV-36 — Logo and social preview**: a mark in the family of the other projects (green
