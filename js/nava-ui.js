@@ -8,7 +8,8 @@
  *   5. Dialogs        a button with [data-nv-dialog="<id>"] opens that <dialog> as a
  *                     modal; closedby="any" where the browser does not know it
  *   6. Tabs           [role="tablist"] inside .nv-tabs: click, arrow keys, Home, End
- *   7. Copy code      a <pre data-nv-copy>, or every <pre> inside an element with
+ *   7. Menus          .nv-menu: arrow keys, Home, End; closes after a choice
+ *   8. Copy code      a <pre data-nv-copy>, or every <pre> inside an element with
  *                     [data-nv-copy]: a button that copies the code
  *
  * Load it with `defer`. To avoid a flash of the wrong theme, also put the
@@ -209,6 +210,49 @@
     if (next === undefined) return;
     event.preventDefault();
     selectTab(tabs[(next + tabs.length) % tabs.length], true);
+  });
+
+  /* Menus. The popover opens and closes by itself; the script adds the arrow
+     keys, on top of Tab, and closes the list once something is chosen or the
+     focus moves on. Closing gives the focus back to the button if it was in
+     the list: the browser remembers where the focus was, and Safari does not
+     focus a button on click, so it is focused here, before the list opens. */
+  function menuOf(target) {
+    var menu = target.closest && target.closest('.nv-menu');
+    var list = menu && menu.querySelector('.nv-menu__list');
+    if (!list || typeof list.showPopover !== 'function') return null;
+    return { root: menu, button: menu.querySelector('.nv-menu__button'), list: list, open: list.matches(':popover-open') };
+  }
+
+  document.addEventListener('click', function (event) {
+    var menu = menuOf(event.target);
+    if (!menu) return;
+    if (event.target.closest('.nv-menu__button')) menu.button.focus();
+    else if (menu.open && event.target.closest('.nv-menu__item')) menu.list.hidePopover();
+  });
+
+  document.addEventListener('focusout', function (event) {
+    var menu = menuOf(event.target);
+    if (menu && menu.open && event.relatedTarget && !menu.root.contains(event.relatedTarget)) menu.list.hidePopover();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    var menu = menuOf(event.target);
+    if (!menu) return;
+    var onButton = event.target === menu.button;
+    if (onButton && event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    var items = Array.prototype.slice.call(menu.list.querySelectorAll('.nv-menu__item:not(:disabled)'));
+    if (!items.length) return;
+    var i = items.indexOf(event.target);
+    var last = items.length - 1;
+    var next = onButton
+      ? (event.key === 'ArrowDown' ? 0 : last)
+      : { ArrowDown: i === last ? 0 : i + 1, ArrowUp: i <= 0 ? last : i - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    if (!menu.open) menu.list.showPopover();
+    items[next].focus();
   });
 
   /* Copy code: each <pre> gets a wrapper (.nv-code) and a button after it, so

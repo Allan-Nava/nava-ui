@@ -47,6 +47,20 @@ test('every example matches its baseline', async ({ page }) => {
   }
 });
 
+// The list of a menu is in the top layer and closed until asked: opened here, both kinds of item.
+test('menu, open', async ({ page }) => {
+  await page.addStyleTag({ content: ALONE });
+  const button = page.getByRole('button', { name: 'Playlist', exact: true });
+  await button.evaluate((el) => {
+    document.documentElement.classList.add('shot');
+    el.closest('[data-demo]').classList.add('is-shot');
+    window.scrollTo(0, 0);
+  });
+  await button.click();
+  await page.mouse.move(0, 0);
+  await expect(page).toHaveScreenshot('menu-open.png');
+});
+
 test('page top: nav and lede', async ({ page }) => {
   await expect(page).toHaveScreenshot('page-top.png');
 });

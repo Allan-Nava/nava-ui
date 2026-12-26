@@ -304,6 +304,7 @@ accessibility that stays with you: the label, the ARIA state, the order of the m
 | Toast | `nv-toasts`, `nv-toast`, `nv-toast--success`, `--warning`, `--danger` | the parts of an alert on an opaque surface; `nv-toasts` is the live region, created by the script |
 | Dialog | `nv-dialog`, `__header`, `__title`, `__close`, `__body`, `__actions`; `data-nv-dialog="<id>"` opens one | the native `<dialog>` with `showModal()`: focus, Escape and the inert page come from the browser; `closedby="any"` closes on a click outside |
 | Tabs | `nv-tabs`, `__list`, `__tab`, `__panel` with the ARIA tab roles | the look of the nav links; click, arrow keys, Home and End from nava-ui.js |
+| Menu | `nv-menu`, `__button`, `__list`, `__item`, `__item--danger`, `__group`; `popovertarget` and `popover` | a list of buttons or links on the native popover: Escape, a click outside and the expanded state come from the browser; arrow keys, Home, End and closing after a choice from nava-ui.js |
 | Data table | `nv-table-wrap`, `nv-table`, `nv-table__num`, `is-selected` | scrolls in its box (give it `tabindex="0"`, `role="region"`, `aria-label`), sticky header, tabular figures; a row with a checked checkbox is selected; on phones the table keeps a 34rem minimum and scrolls sideways |
 | Empty state | `nv-empty`, `__icon`, `__title`, `__text`, with `nv-actions` | nothing to show: what is missing and one action |
 | Skeleton | `nv-skeleton`, `--line`, `--circle` | placeholders while loading; the region carries `aria-busy="true"`; no shimmer under reduced motion |
@@ -428,6 +429,7 @@ order it against yours. The sources in `css/` have no layers, for a build that s
 | Toasts | `navaUI.toast(message, options)` | adds a toast to the live region (an empty `nv-toasts` element the script adds to the page when it loads) and removes it after `timeout` ms; the timer stops while the pointer or the focus is on it |
 | Dialogs | `data-nv-dialog="<id>"` on a button | opens that `<dialog>` with `showModal()`; where the browser does not know `closedby="any"`, closes such a dialog on a click outside it |
 | Tabs | the ARIA tab markup inside `.nv-tabs` | a click selects a tab and shows its panel; the arrow keys move and select (wrapping), Home and End go to the ends; one tab is focusable at a time |
+| Menus | the `nv-menu` markup | the down and up arrows open the list from its button and move in it (wrapping), Home and End go to the ends; the list closes after a choice and when the focus leaves it |
 | Copy code | `data-nv-copy` on a `<pre>`, or on a container of code blocks | wraps each `<pre>` in `nv-code` and adds a copy button, only where the Clipboard API exists; "Copied" for a moment, announced through a hidden status; if the copy is refused, selects the code. `navaUI.copyButton(pre)` does the same for a block added later |
 
 From your own code:
@@ -493,7 +495,7 @@ Current Chrome, Edge, Firefox and Safari. Every push runs the accessibility and 
 Chromium, Firefox and WebKit (Safari's engine), at the versions the pinned Playwright brings;
 the screenshots are compared in Chromium only. Older versions are not tested.
 
-The kit relies on cascade layers, `:has()`, `subgrid` and `color-mix()`, with no fallback. These,
+The kit relies on cascade layers, `:has()`, `subgrid` and `color-mix()`, and the menu on the `popover` attribute, with no fallback. These,
 instead, are extras, and without them the page still works:
 
 | Missing | What happens |
@@ -501,6 +503,7 @@ instead, are extras, and without them the page still works:
 | `animation-timeline: view()` | no scroll reveal, and the banner's ridges stay still; nothing is hidden |
 | `@starting-style` | dialogs appear without their entrance |
 | cross-document view transitions | links navigate as usual |
+| CSS anchor positioning | a menu opens in the middle of the screen instead of under its button |
 | `closedby` on `<dialog>` | nava-ui.js closes the dialog on a click outside |
 | `text-wrap: balance` and `pretty` | lines break as usual, with a short last line now and then (`pretty` is not in Firefox yet) |
 | `backdrop-filter` | the nav and the dialog's backdrop are translucent without the blur |

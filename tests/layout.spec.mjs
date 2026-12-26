@@ -50,3 +50,20 @@ test('the ridges of a banner in view are in place, and its line gets drawn', asy
     await expect.poll(async () => (await offsets()).some((v) => v > 0)).toBe(true);
   }
 });
+
+// Against the bottom right corner there is no room below or to the right: the list turns.
+test('a menu in the corner of the screen opens inside it', async ({ page }) => {
+  await page.goto('/index.html');
+  const menu = page.locator('.nv-menu').first();
+  await menu.evaluate((el) => { el.style.cssText = 'position: fixed; right: 4px; bottom: 4px'; });
+  await menu.locator('.nv-menu__button').click();
+  const list = menu.locator('.nv-menu__list');
+  await expect(list).toBeVisible();
+  const [box, button] = [await list.boundingBox(), await menu.locator('.nv-menu__button').boundingBox()];
+  const { width, height } = page.viewportSize();
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(width);
+  expect(box.y + box.height).toBeLessThanOrEqual(height);
+  expect(box.y + box.height).toBeLessThanOrEqual(button.y);
+});

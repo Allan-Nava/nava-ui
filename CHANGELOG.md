@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `nv-menu`: a button that opens a short list of actions or links, on the native `popover`, placed
+  under its button with CSS anchor positioning. Tab works without a script; nava-ui.js adds the
+  arrow keys, Home and End, and closes the list after a choice (NV-44).
+
 ## 0.11.1 — 2026-12-26
 
 The ridges of the banner move again, and the kit is tested in Firefox and Safari's engine.

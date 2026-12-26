@@ -76,6 +76,7 @@ const PAIRS = [
   ['--nv-code-fg', '--nv-code-bg'],
   ['--nv-danger', '--nv-bg'],
   ['--nv-danger', '--nv-surface'],
+  ['--nv-danger', '--nv-surface-hover'],
   ['--nv-danger', '--nv-danger-soft', '--nv-surface'],
   ['--nv-danger', '--nv-danger-soft', '--nv-bg'],
   ['--nv-info', '--nv-bg'],

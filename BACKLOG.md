@@ -228,10 +228,12 @@ misses most.
   missing. Done: one CI job per engine, the layout checks moved to `tests/layout.spec.mjs`, every
   example also compared by eye across the three. Found and fixed: the banner's ridges never drifted,
   in any browser, because `overflow: hidden` made the banner the scroll container of `view()`. <!-- nv: prio=high size=M labels=ci,a11y,docs ver=main -->
-- [ ] **NV-44 — Menu**: a button that opens a short list of actions or links, on the native
+- [x] **NV-44 — Menu**: a button that opens a short list of actions or links, on the native
   `popover` attribute, so the browser handles Escape, the click outside and the top layer. The
   keyboard behaviour and the ARIA pattern are decided first and covered by a browser test; it stays
-  usable where CSS anchor positioning is missing. <!-- nv: prio=high size=M labels=components,a11y -->
+  usable where CSS anchor positioning is missing. Done as `nv-menu`: a plain list of buttons and
+  links, not `role="menu"`, so Tab is enough without the script, which adds the arrow keys; without
+  anchor positioning the list opens in the middle of the screen. <!-- nv: prio=high size=M labels=components,a11y ver=main -->
 - [ ] **NV-45 — Accordion**: styles for the native `<details>` and `<summary>`, alone or in a group
   where one is open at a time (the `name` attribute), with no script; the marker's motion stops
   under `prefers-reduced-motion`. <!-- nv: prio=med size=S labels=components,a11y -->

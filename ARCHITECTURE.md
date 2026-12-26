@@ -108,6 +108,10 @@ Consequences:
   dialog element outside its box closes it.
 - **Tabs.** Delegated click and keydown listeners on `.nv-tabs [role="tab"]`: the ARIA tab
   pattern with automatic activation and a roving `tabindex`.
+- **Menus.** The native popover opens and closes the list; delegated listeners add the arrow
+  keys and close it after a choice or when the focus leaves. No `role="menu"`: it promises a
+  keyboard behaviour that would not exist without the script, while a list of buttons and
+  links works with Tab alone.
 - **Copy code.** Each `<pre>` under `[data-nv-copy]` is moved into an `nv-code` wrapper with a
   button and a hidden `role="status"` next to it, so the button does not scroll with the code.
   Only where `navigator.clipboard` exists; a refused copy selects the code instead.
@@ -134,7 +138,7 @@ itself. Two things make it more than a manual:
 | Contrast | `scripts/contrast.mjs` | every text and background pair is 6:1 or better in both themes, and every control edge or mark 3:1 or better; the two light palettes are identical |
 | Build in sync | `checks.yml`, `git diff dist/` | `dist/` matches `css/` and `js/` |
 | Screenshots | `tests/visual.spec.mjs` | each example, in 2 themes × 2 widths, matches its baseline |
-| Layout in every engine | `tests/layout.spec.mjs` | no page scrolls horizontally; the bars of a bar list start on one line; the banner's ridges rest in place |
+| Layout in every engine | `tests/layout.spec.mjs` | no page scrolls horizontally; the bars of a bar list start on one line; the banner's ridges rest in place; a menu in a corner opens inside the screen |
 | Accessibility | `tests/a11y.spec.mjs` | axe rules on the whole page; the toggle switches and remembers; dialog, tabs, toasts, table and copy button behave |
 | Drift from the site | `scripts/site-drift.mjs`, weekly | tokens shared with allan-nava.github.io have the same values |
 | Release agrees with its tag | `scripts/release-check.mjs`, on every `v*` tag | `VERSION`, `package.json`, the CDN URLs and a non-empty changelog section all name the tag; `dist/` at the tag is what its sources build |

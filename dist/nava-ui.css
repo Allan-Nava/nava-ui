@@ -2857,6 +2857,138 @@ a.nv-bar__label:hover {
 }
 
 /* ---------------------------------------------------------------------------
+   Menu — a button that opens a short list of actions or links, on the native
+   popover: the browser opens and closes it, on Escape and on a click outside,
+   keeps the button's expanded state and draws the list above everything.
+     .nv-menu              the wrapper: one button and its list
+     .nv-menu__button      the opener, a .nv-button with popovertarget="<id>"
+     .nv-menu__list        the <ul id="<id>" popover>
+     .nv-menu__item        a <button> or an <a>, one per <li>
+     .nv-menu__item--danger  an action that destroys something
+     .nv-menu__group       on an <li>: a line above it, to start a new group
+   No role="menu": that role promises the keys of a desktop menu, which need a
+   script. This is a list of buttons and links, and Tab moves through it;
+   nava-ui.js adds the arrow keys and closes the list after a choice.
+   The list hangs from its button with CSS anchor positioning and turns to
+   the other side when there is no room; without it, it opens in the middle
+   of the screen, the browser's own place for a popover.
+   ------------------------------------------------------------------------ */
+
+.nv-menu {
+  display: inline-block;
+}
+
+/* The mark of a button that opens something: a chevron, drawn with borders. */
+.nv-menu__button::after {
+  content: "";
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  margin: -0.2em 0 0 var(--nv-space-1);
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.nv-menu__list {
+  min-width: 11rem;
+  max-width: min(20rem, calc(100vw - var(--nv-space-4) * 2));
+  max-height: min(24rem, calc(100dvh - var(--nv-space-6) * 2));
+  padding: var(--nv-space-1);
+  overflow-y: auto;
+  list-style: none;
+  font-size: var(--nv-text-sm);
+  color: var(--nv-fg);
+  background: var(--nv-surface);
+  border: 1px solid var(--nv-border-strong);
+  border-radius: var(--nv-radius-md);
+  box-shadow: var(--nv-shadow-md);
+}
+
+.nv-menu__list > li {
+  margin: 0;
+  padding: 0;
+}
+
+.nv-menu__list > .nv-menu__group {
+  margin-top: var(--nv-space-1);
+  padding-top: var(--nv-space-1);
+  border-top: 1px solid var(--nv-border);
+}
+
+.nv-menu__item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--nv-space-2) var(--nv-space-3);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: var(--nv-fg);
+  background: none;
+  border: 0;
+  border-radius: var(--nv-radius-sm);
+  cursor: pointer;
+}
+
+.nv-menu__item--danger {
+  color: var(--nv-danger);
+}
+
+.nv-menu__item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Inside the box, which clips what sticks out of it. */
+.nv-menu__item:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: -2px;
+  background: var(--nv-surface-hover);
+}
+
+@media (hover: hover) {
+  .nv-menu__item:not(:disabled):hover {
+    background: var(--nv-surface-hover);
+  }
+
+  .nv-menu__item:not(:disabled, .nv-menu__item--danger):hover {
+    color: var(--nv-fg-strong);
+  }
+}
+
+/* anchor-scope: every menu of the page uses the same name, each for itself. */
+@supports (anchor-scope: --nv-menu) and (position-area: block-end span-inline-end) {
+  .nv-menu {
+    anchor-scope: --nv-menu;
+  }
+
+  .nv-menu__button {
+    anchor-name: --nv-menu;
+  }
+
+  .nv-menu__list {
+    position-anchor: --nv-menu;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    inset: auto;
+    margin: var(--nv-space-1) 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-menu__list:popover-open {
+    transition: opacity var(--nv-dur) var(--nv-ease);
+  }
+
+  @starting-style {
+    .nv-menu__list:popover-open {
+      opacity: 0;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Data table — a table that scrolls inside its own box.
      .nv-table-wrap        the box: scrolls both ways; give it tabindex="0",
                            role="region" and an aria-label, so a keyboard can

@@ -801,6 +801,35 @@ main > section > h3 { color: var(--nv-fg-strong); margin-top: var(--nv-space-7);
       <div><dt>Your part</dt><dd>The ARIA markup with its ids, and <code>nava-ui.js</code> (or the React <code>Tabs</code>): without a script only the first panel can be reached.</dd></div>
     </dl>
 
+    <h3>Menu</h3>
+    <p>A button that opens a short list of actions or links, on the native <code>popover</code>: <code>popovertarget</code> on the button, the same <code>id</code> and <code>popover</code> on the list. The browser closes it on Escape and on a click outside, and tells a screen reader whether it is open. Tab moves through the list; nava-ui.js adds the arrow keys, Home and End, and closes the list after a choice.</p>
+    <div class="doc-demo" data-demo>
+      <div class="nv-actions">
+        <div class="nv-menu">
+          <button class="nv-button nv-menu__button" type="button" popovertarget="doc-menu-1">Playlist</button>
+          <ul class="nv-menu__list" id="doc-menu-1" popover>
+            <li><button class="nv-menu__item" type="button">Rename</button></li>
+            <li><button class="nv-menu__item" type="button">Duplicate</button></li>
+            <li><button class="nv-menu__item" type="button" disabled>Merge</button></li>
+            <li class="nv-menu__group"><button class="nv-menu__item nv-menu__item--danger" type="button">Delete</button></li>
+          </ul>
+        </div>
+        <div class="nv-menu">
+          <button class="nv-button nv-menu__button" type="button" popovertarget="doc-menu-2">Links</button>
+          <ul class="nv-menu__list" id="doc-menu-2" popover>
+            <li><a class="nv-menu__item" href="https://github.com/Allan-Nava/nava-ui">Source on GitHub</a></li>
+            <li><a class="nv-menu__item" href="https://www.npmjs.com/package/@allan_nava/nava-ui">Package on npm</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <dl class="doc-usage">
+      <div><dt>Use it for</dt><dd>A few secondary actions on one thing, or a short group of links.</dd></div>
+      <div><dt>Not for</dt><dd>The main action of a page (a button in sight), choosing a value (<code>nv-select</code>), or a site's navigation, which <code>nv-nav</code> keeps visible.</dd></div>
+      <div><dt>Your part</dt><dd>A unique <code>id</code> per list, a button whose text says what the list is about, and a confirmation for an action that cannot be undone. Without <code>nava-ui.js</code> the list stays open after an action.</dd></div>
+    </dl>
+
     <h3>Data table</h3>
     <p>A table in a box that scrolls both ways. The box takes <code>tabindex="0"</code>, <code>role="region"</code> and an <code>aria-label</code>, so a keyboard can scroll it; with a <code>max-height</code> the header sticks to its top. <code>nv-table__num</code> right-aligns a column in tabular figures. A row is selected when the checkbox in its first cell is checked (or with <code>is-selected</code>): the state lives in the checkbox and the colour follows it.</p>
     <div class="doc-demo" data-demo>

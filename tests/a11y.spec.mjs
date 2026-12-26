@@ -123,6 +123,64 @@ test('tabs select on click and move with the arrow keys, Home and End', async ({
   await expect(panel(1)).toBeFocused();
 });
 
+test('a menu opens under its button, moves with the keys, and gives the focus back', async ({ page }) => {
+  await page.goto('/index.html');
+  const button = page.getByRole('button', { name: 'Playlist', exact: true });
+  const list = page.locator('#doc-menu-1');
+  const item = (name) => list.getByRole('button', { name });
+
+  await expect(list).toBeHidden();
+  await button.click();
+  await expect(list).toBeVisible();
+  // Under the button and aligned with it, not with the other menu's: anchor-scope keeps them apart.
+  const [b, l] = [await button.boundingBox(), await list.boundingBox()];
+  expect(Math.abs(l.x - b.x)).toBeLessThanOrEqual(1);
+  expect(l.y).toBeGreaterThanOrEqual(b.y + b.height);
+  expect(l.y - (b.y + b.height)).toBeLessThanOrEqual(8);
+  await expect(list).toHaveCSS('opacity', '1');
+  const results = await new AxeBuilder({ page }).include('.nv-menu').analyze();
+  expect(results.violations.map((v) => v.id)).toEqual([]);
+
+  // Tab goes from the button into the list, as without the script.
+  await page.keyboard.press('Tab');
+  await expect(item('Rename')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  await expect(button).toBeFocused();
+
+  // The arrows open it, wrap around, and skip the disabled item.
+  await page.keyboard.press('ArrowDown');
+  await expect(item('Rename')).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(item('Delete')).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect(item('Duplicate')).toBeFocused();
+  await page.keyboard.press('Home');
+  await expect(item('Rename')).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(item('Delete')).toBeFocused();
+
+  // A choice closes it and gives the focus back.
+  await page.keyboard.press('Enter');
+  await expect(list).toBeHidden();
+  await expect(button).toBeFocused();
+
+  // So does a click outside; the button closes what it opened.
+  await button.click();
+  await expect(list).toBeVisible();
+  await button.click();
+  await expect(list).toBeHidden();
+  await button.click();
+  await page.mouse.click(2, 2);
+  await expect(list).toBeHidden();
+
+  // Tab past the last item: the focus goes on and the list does not stay open behind it.
+  await button.focus();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Tab');
+  await expect(list).toBeHidden();
+});
+
 test('a table row is selected by its checkbox, and the table box takes the focus', async ({ page }) => {
   await page.goto('/index.html');
   const box = page.getByRole('region', { name: 'Regions' });
