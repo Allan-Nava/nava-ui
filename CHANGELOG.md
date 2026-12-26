@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.11.1 — 2026-12-26
+
+The ridges of the banner move again, and the kit is tested in Firefox and Safari's engine.
+
 - The accessibility, behaviour and layout tests run in Firefox and WebKit (Safari's engine) too,
   one CI job per engine. New layout tests: the page templates never
   scroll sideways, the bars of a bar list start on one line, the banner's ridges rest in place
