@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `nv-accordion`: the native `<details>` and `<summary>`, alone or in a group with one open at a
+  time (the `name` attribute), with no script (NV-45).
 - `nv-menu`: a button that opens a short list of actions or links, on the native `popover`, placed
   under its button with CSS anchor positioning. Tab works without a script; nava-ui.js adds the
   arrow keys, Home and End, and closes the list after a choice (NV-44).

@@ -1,0 +1,89 @@
+// GENERATED from nava-ui v0.11.1 (css/components.css, "Accordion") by scripts/export-site.mjs.
+// Do not edit. Every rem × 1.6 for a 10 px rem; reads the --nv-* tokens of the nv-aliases mixin.
+// Comments are in the source, css/components.css.
+
+.nv-accordion {
+  overflow: hidden;
+  background: var(--nv-surface);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--nv-radius-lg);
+}
+
+.nv-accordion__item + .nv-accordion__item {
+  border-top: 1px solid var(--nv-border);
+}
+
+.nv-accordion__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nv-space-4);
+  padding: var(--nv-space-4) var(--nv-space-5);
+  font-weight: 600;
+  line-height: var(--nv-leading-snug);
+  list-style: none;
+  color: var(--nv-fg-strong);
+  cursor: pointer;
+}
+
+.nv-accordion__title::-webkit-details-marker {
+  display: none;
+}
+
+.nv-accordion__title > :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.nv-accordion__title::after {
+  content: "";
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  margin-top: -0.25em;
+  border: solid var(--nv-fg-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.nv-accordion__item[open] > .nv-accordion__title::after {
+  margin-top: 0.25em;
+  transform: rotate(-135deg);
+}
+
+.nv-accordion__title:focus-visible {
+  outline: 2px solid var(--nv-accent);
+  outline-offset: -2px;
+  border-radius: var(--nv-radius-lg);
+}
+
+@media (hover: hover) {
+  .nv-accordion__title:hover {
+    background: var(--nv-surface-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-accordion__title {
+    transition: background var(--nv-dur) var(--nv-ease);
+  }
+
+  .nv-accordion__title::after {
+    transition: transform var(--nv-dur) var(--nv-ease), margin var(--nv-dur) var(--nv-ease);
+  }
+}
+
+.nv-accordion__body {
+  padding: 0 var(--nv-space-5) var(--nv-space-5);
+  color: var(--nv-fg);
+}
+
+.nv-accordion__body > :first-child {
+  margin-top: 0;
+}
+
+.nv-accordion__body > :last-child {
+  margin-bottom: 0;
+}

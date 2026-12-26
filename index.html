@@ -830,6 +830,37 @@ main > section > h3 { color: var(--nv-fg-strong); margin-top: var(--nv-space-7);
       <div><dt>Your part</dt><dd>A unique <code>id</code> per list, a button whose text says what the list is about, and a confirmation for an action that cannot be undone. Without <code>nava-ui.js</code> the list stays open after an action.</dd></div>
     </dl>
 
+    <h3>Accordion</h3>
+    <p>The native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>, alone or in a stack, with no script. The same <code>name</code> on every <code>&lt;details&gt;</code> of a group keeps one open at a time; without it each opens on its own. The browser does the keyboard and the state, and most find text inside a closed one.</p>
+    <div class="doc-demo" data-demo>
+      <div class="nv-accordion">
+        <details class="nv-accordion__item" name="doc-accordion" open>
+          <summary class="nv-accordion__title">What happens when a deploy fails?</summary>
+          <div class="nv-accordion__body">
+            <p>The canary stops, the previous version keeps running and the health check says why.</p>
+          </div>
+        </details>
+        <details class="nv-accordion__item" name="doc-accordion">
+          <summary class="nv-accordion__title">How long are the logs kept?</summary>
+          <div class="nv-accordion__body">
+            <p>Thirty days, then they are deleted.</p>
+          </div>
+        </details>
+        <details class="nv-accordion__item" name="doc-accordion">
+          <summary class="nv-accordion__title">Can I roll back by hand?</summary>
+          <div class="nv-accordion__body">
+            <p>Yes, to any of the last five versions.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <dl class="doc-usage">
+      <div><dt>Use it for</dt><dd>Questions and answers, or details most readers skip.</dd></div>
+      <div><dt>Not for</dt><dd>What everybody has to read, or views of the same thing to switch between (<code>nv-tabs</code>).</dd></div>
+      <div><dt>Your part</dt><dd>A summary that says what is inside, a heading in it when the page's outline needs one, and a <code>name</code> of its own for each group. One open at a time closes what the reader had opened: use it only when that helps.</dd></div>
+    </dl>
+
     <h3>Data table</h3>
     <p>A table in a box that scrolls both ways. The box takes <code>tabindex="0"</code>, <code>role="region"</code> and an <code>aria-label</code>, so a keyboard can scroll it; with a <code>max-height</code> the header sticks to its top. <code>nv-table__num</code> right-aligns a column in tabular figures. A row is selected when the checkbox in its first cell is checked (or with <code>is-selected</code>): the state lives in the checkbox and the colour follows it.</p>
     <div class="doc-demo" data-demo>

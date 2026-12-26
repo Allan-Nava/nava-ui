@@ -305,6 +305,7 @@ accessibility that stays with you: the label, the ARIA state, the order of the m
 | Dialog | `nv-dialog`, `__header`, `__title`, `__close`, `__body`, `__actions`; `data-nv-dialog="<id>"` opens one | the native `<dialog>` with `showModal()`: focus, Escape and the inert page come from the browser; `closedby="any"` closes on a click outside |
 | Tabs | `nv-tabs`, `__list`, `__tab`, `__panel` with the ARIA tab roles | the look of the nav links; click, arrow keys, Home and End from nava-ui.js |
 | Menu | `nv-menu`, `__button`, `__list`, `__item`, `__item--danger`, `__group`; `popovertarget` and `popover` | a list of buttons or links on the native popover: Escape, a click outside and the expanded state come from the browser; arrow keys, Home, End and closing after a choice from nava-ui.js |
+| Accordion | `nv-accordion`, `__item`, `__title`, `__body` on `<details>` and `<summary>` | no script; the same `name` on the items keeps one open at a time |
 | Data table | `nv-table-wrap`, `nv-table`, `nv-table__num`, `is-selected` | scrolls in its box (give it `tabindex="0"`, `role="region"`, `aria-label`), sticky header, tabular figures; a row with a checked checkbox is selected; on phones the table keeps a 34rem minimum and scrolls sideways |
 | Empty state | `nv-empty`, `__icon`, `__title`, `__text`, with `nv-actions` | nothing to show: what is missing and one action |
 | Skeleton | `nv-skeleton`, `--line`, `--circle` | placeholders while loading; the region carries `aria-busy="true"`; no shimmer under reduced motion |
@@ -502,6 +503,7 @@ instead, are extras, and without them the page still works:
 |---|---|
 | `animation-timeline: view()` | no scroll reveal, and the banner's ridges stay still; nothing is hidden |
 | `@starting-style` | dialogs appear without their entrance |
+| `name` on `<details>` | the items of an accordion open independently |
 | cross-document view transitions | links navigate as usual |
 | CSS anchor positioning | a menu opens in the middle of the screen instead of under its button |
 | `closedby` on `<dialog>` | nava-ui.js closes the dialog on a click outside |

@@ -181,6 +181,32 @@ test('a menu opens under its button, moves with the keys, and gives the focus ba
   await expect(list).toBeHidden();
 });
 
+test('an accordion opens with the keyboard, one item at a time, and still without motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/index.html');
+  const items = page.locator('.nv-accordion').first().locator('.nv-accordion__item');
+  const title = (n) => items.nth(n).locator('.nv-accordion__title');
+  const body = (n) => items.nth(n).locator('.nv-accordion__body');
+
+  await expect(body(0)).toBeVisible();
+  await expect(body(1)).toBeHidden();
+  await title(1).focus();
+  await page.keyboard.press('Enter');
+  await expect(body(1)).toBeVisible();
+  await expect(body(0)).toBeHidden(); // the same name: opening one closes the other
+  await page.keyboard.press('Space');
+  await expect(body(1)).toBeHidden();
+  await title(2).click();
+  await expect(body(2)).toBeVisible();
+
+  // One marker, the kit's: the browser's own triangle is gone.
+  expect(await title(0).evaluate((el) => getComputedStyle(el).listStyleType)).toBe('none');
+  const motion = () => title(0).evaluate((el) => parseFloat(getComputedStyle(el, '::after').transitionDuration));
+  expect(await motion()).toBeLessThan(0.001); // base.css sets 0.001ms, not zero
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  expect(await motion()).toBeGreaterThan(0.05);
+});
+
 test('a table row is selected by its checkbox, and the table box takes the focus', async ({ page }) => {
   await page.goto('/index.html');
   const box = page.getByRole('region', { name: 'Regions' });

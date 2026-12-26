@@ -234,9 +234,10 @@ misses most.
   usable where CSS anchor positioning is missing. Done as `nv-menu`: a plain list of buttons and
   links, not `role="menu"`, so Tab is enough without the script, which adds the arrow keys; without
   anchor positioning the list opens in the middle of the screen. <!-- nv: prio=high size=M labels=components,a11y ver=main -->
-- [ ] **NV-45 — Accordion**: styles for the native `<details>` and `<summary>`, alone or in a group
+- [x] **NV-45 — Accordion**: styles for the native `<details>` and `<summary>`, alone or in a group
   where one is open at a time (the `name` attribute), with no script; the marker's motion stops
-  under `prefers-reduced-motion`. <!-- nv: prio=med size=S labels=components,a11y -->
+  under `prefers-reduced-motion`. Done as `nv-accordion`, with the chevron drawn by borders and a
+  browser test of the keyboard and of the group in the three engines. <!-- nv: prio=med size=S labels=components,a11y ver=main -->
 - [ ] **NV-46 — Toast in React**: the React package has no toast, so an app has to call the kit's
   script by hand. A typed way to show one from a component, with the kit's markup and
   `role="status"` region, a render test and a browser test. <!-- nv: prio=med size=M labels=components,dist -->
